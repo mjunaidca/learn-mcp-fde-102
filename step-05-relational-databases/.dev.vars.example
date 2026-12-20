@@ -1,0 +1,14 @@
+# Copy to .dev.vars (never committed) and fill in real values.
+
+# A long random value:  openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-long-random-value
+
+# Neon connection strings (Neon console, Connect, copy the connection string).
+# The server and `npm run db:migrate` use the step-05 branch:
+DATABASE_URL=postgresql://user:password@host.neon.tech/stockroom?sslmode=require
+# `npm run db:migrate:dev` tries migrations on the dev branch first:
+DEV_DATABASE_URL=postgresql://user:password@host-dev.neon.tech/stockroom?sslmode=require
+# Optional: the Postgres server the tests use. They create (and recreate) their
+# own database, learn_mcp_step05_test, on it, and never touch any other database.
+# If empty, the tests use the server in DEV_DATABASE_URL.
+TEST_DATABASE_URL=
