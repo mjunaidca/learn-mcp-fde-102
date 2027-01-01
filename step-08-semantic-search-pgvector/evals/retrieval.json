@@ -1,7 +1,7 @@
 {
   "passMarks": {
     "test-words-v1": { "foundInTopThree": 10, "abstained": 2 },
-    "@cf/baai/bge-m3": null
+    "@cf/baai/bge-m3": { "foundInTopThree": 10, "abstained": 2 }
   },
   "questions": [
     { "company": "karachi-wholesale", "question": "How much discount can I give without permission?", "expect": { "document": "discounts", "line": 3 } },

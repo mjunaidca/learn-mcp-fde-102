@@ -39,10 +39,12 @@ In the test data, Beta's rules have the same embeddings as Alpha's, and Beta alo
 | Embedder | Threshold | Found in top three | Abstained |
 | --- | --- | --- | --- |
 | Test embedder (word matching, used in CI) | 0.30 | 10 of 10 | 2 of 2 |
-| `bge-m3` (the real model) | 0.50, not tuned yet | not measured yet | not measured yet |
+| `bge-m3` (the real model, 1 January 2027) | 0.50 | 10 of 10 | 2 of 2 |
 
 - **The test embedder's score says nothing about real quality.** Its word list was extended until it passed these questions. Its job is to notice when the wiring breaks: shifting one policy file by a line made the check fail with 8 of 10.
-- **Hybrid search: not decided yet.** It needs the real model's scores first, and our products have no codes, so the product-code questions need sample codes.
+- **Why 0.50 for `bge-m3`:** the highest score on a question it should abstain on was 0.463, and the lowest score of a right answer was 0.562. The threshold sits between them. It is only 12 questions, two of them abstain questions, so measure again as policies are added.
+- **How it was measured:** with exact cosine ranking in a temporary script, outside the database. `npm run eval:retrieval` on Neon is still to do.
+- **Hybrid search: left out.** Searching for three exact product names put the right product first each time. Three made-up product codes (such as `BR-5KG`) all scored below the threshold, and two of them had the wrong product first. The demo data has no codes, so nothing needs hybrid search yet. If a client's products have codes, match those exactly, beside the search by meaning.
 
 ## Indexes and cost
 
@@ -63,6 +65,8 @@ npm run db:seed -- <company-id> DEV_DATABASE_URL          # demo sales first
 npm run embed -- karachi-wholesale <company-id> DEV_DATABASE_URL
 npm run eval:retrieval                                    # the real model, on step-08-dev
 ```
+
+The last two commands call Workers AI with your `cf` login, so they need no API token. `WORKERS_AI_API_TOKEN` in `.dev.vars` is optional.
 
 `ci/step-08.yml` runs the typecheck, tests and question set on GitHub once it is copied to `.github/workflows/`.
 

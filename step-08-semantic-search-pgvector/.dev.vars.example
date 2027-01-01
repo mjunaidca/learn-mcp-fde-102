@@ -20,8 +20,9 @@ DEV_DATABASE_URL=postgresql://owner:password@host-dev.neon.tech/neondb?sslmode=r
 # If empty, the tests use the server in DEV_DATABASE_URL.
 TEST_DATABASE_URL=
 
-# For `npm run embed` and `npm run eval:retrieval`, which call Workers AI from your
-# computer. In the Cloudflare dashboard, make an API token with the two Workers AI
+# Optional. `npm run embed` and `npm run eval:retrieval` call Workers AI from your
+# computer. Left as they are, they use your cf login (`npx cf auth whoami`). To use an
+# API token instead, make one in the Cloudflare dashboard with the two Workers AI
 # permissions (Read and Edit) and nothing else. Don't rename it CLOUDFLARE_API_TOKEN:
 # cf would find that one and use it for deploys. The deployed server doesn't need it.
 WORKERS_AI_ACCOUNT_ID=replace-with-your-account-id

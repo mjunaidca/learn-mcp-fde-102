@@ -42,11 +42,12 @@ export const BGE_M3 = "@cf/baai/bge-m3";
 const TEXTS_PER_CALL = 50;
 
 // `run` sends one batch to the model. The Worker uses its AI binding for that, and
-// the scripts use Cloudflare's REST API; everything else is the same.
+// the scripts use your cf login or an API token; everything else is the same.
 export function bgeM3(run: (texts: string[]) => Promise<unknown>): Embedder {
   return {
     model: BGE_M3,
-    // The book's starting point for this model, NOT yet measured on our questions.
+    // The book's starting point for this model. It got all 12 of our questions right
+    // (see NOTES.md), which is a small set: measure again as policies are added.
     threshold: 0.5,
     async embed(texts) {
       const vectors: number[][] = [];
