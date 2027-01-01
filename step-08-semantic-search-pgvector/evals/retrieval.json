@@ -1,0 +1,20 @@
+{
+  "passMarks": {
+    "test-words-v1": { "foundInTopThree": 10, "abstained": 2 },
+    "@cf/baai/bge-m3": null
+  },
+  "questions": [
+    { "company": "karachi-wholesale", "question": "How much discount can I give without permission?", "expect": { "document": "discounts", "line": 3 } },
+    { "company": "karachi-wholesale", "question": "Can a shop send back juice it has already opened?", "expect": { "document": "returns", "line": 4 } },
+    { "company": "karachi-wholesale", "question": "Some bottles arrived broken, what should the customer do?", "expect": { "document": "returns", "line": 5 } },
+    { "company": "karachi-wholesale", "question": "Does a new customer have to pay before delivery?", "expect": { "document": "credit-terms", "line": 3 } },
+    { "company": "karachi-wholesale", "question": "What happens to new orders if an invoice is late?", "expect": { "document": "credit-terms", "line": 6 } },
+    { "company": "karachi-wholesale", "question": "How many days of annual leave do staff have?", "expect": "abstain" },
+    { "company": "lahore-retail", "question": "How much discount can I give without permission?", "expect": { "document": "discounts", "line": 4 } },
+    { "company": "lahore-retail", "question": "Can I take something off the price of flour?", "expect": { "document": "discounts", "line": 6 } },
+    { "company": "lahore-retail", "question": "Do they need the receipt to bring an item back?", "expect": { "document": "returns", "line": 3 } },
+    { "company": "lahore-retail", "question": "How long does a business customer have to pay an invoice?", "expect": { "document": "credit-terms", "line": 4 } },
+    { "company": "lahore-retail", "question": "Is there a fee for paying late?", "expect": { "document": "credit-terms", "line": 6 } },
+    { "company": "lahore-retail", "question": "What is the wifi password in the warehouse?", "expect": "abstain" }
+  ]
+}

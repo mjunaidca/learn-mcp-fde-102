@@ -1,0 +1,53 @@
+# Runs step 08's typecheck, tests and retrieval question set on every push.
+#
+# GitHub only reads workflows from .github/workflows/ at the root of the repository,
+# so copy this file there to switch it on. It needs no secrets, no Neon and no
+# Cloudflare login: it uses its own throwaway Postgres and the test embedder.
+name: step-08
+on:
+  push:
+    paths: ["step-08-semantic-search-pgvector/**", ".github/workflows/step-08.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: step-08-semantic-search-pgvector
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: throwaway
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      EMBEDDINGS: test
+      BETTER_AUTH_SECRET: ci-only-value-that-protects-nothing-real
+      TEST_DATABASE_URL: postgresql://neondb_owner:throwaway@localhost:5432/neondb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-08-semantic-search-pgvector/package-lock.json
+      - run: npm ci
+      # An owner like Neon's: not a superuser, but it skips row-level security. The
+      # extension goes in template1, so the test database starts with it, because
+      # only Neon lets such an owner create it.
+      - name: Prepare Postgres
+        run: |
+          psql "postgresql://postgres:throwaway@localhost:5432/template1" -v ON_ERROR_STOP=1 \
+            -c "CREATE EXTENSION vector" \
+            -c "CREATE ROLE neondb_owner LOGIN CREATEDB CREATEROLE BYPASSRLS PASSWORD 'throwaway'" \
+            -c "CREATE DATABASE neondb OWNER neondb_owner"
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run db:migrate -- TEST_DATABASE_URL
+      - name: Retrieval question set (fails if it gets worse)
+        run: npm run eval:retrieval -- TEST_DATABASE_URL

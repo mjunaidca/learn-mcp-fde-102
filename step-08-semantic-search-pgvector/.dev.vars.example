@@ -1,0 +1,28 @@
+# Copy to .dev.vars (never committed) and fill in real values.
+
+# A long random value:  openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-long-random-value
+
+# Who the server is on your computer: the dev branch (step-08-dev), logged in as the
+# CONNECTOR role, stockroom_app. `npm run dev` gives it to the HYPERDRIVE binding.
+# Never put the owner here: it skips row-level security.
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_app:password@host-dev.neon.tech/neondb?sslmode=require
+
+# The OWNER's connection strings (Neon console, Connect), for the scripts only. The
+# server never sees them.
+# `npm run db:migrate` and `npm run db:seed` use the step-08 branch:
+DATABASE_URL=postgresql://owner:password@host.neon.tech/neondb?sslmode=require
+# `npm run db:migrate:dev` tries migrations on the dev branch first:
+DEV_DATABASE_URL=postgresql://owner:password@host-dev.neon.tech/neondb?sslmode=require
+# Optional: the Postgres server the tests use, as its owner. They create (and
+# recreate) their own database, learn_mcp_step08_test, and their own login,
+# learn_mcp_step08_test_login, on it, and never touch any other database.
+# If empty, the tests use the server in DEV_DATABASE_URL.
+TEST_DATABASE_URL=
+
+# For `npm run embed` and `npm run eval:retrieval`, which call Workers AI from your
+# computer. In the Cloudflare dashboard, make an API token with the two Workers AI
+# permissions (Read and Edit) and nothing else. Don't rename it CLOUDFLARE_API_TOKEN:
+# cf would find that one and use it for deploys. The deployed server doesn't need it.
+WORKERS_AI_ACCOUNT_ID=replace-with-your-account-id
+WORKERS_AI_API_TOKEN=replace-with-your-token
